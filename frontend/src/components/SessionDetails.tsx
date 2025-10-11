@@ -74,6 +74,15 @@ export default function SessionDetails() {
       alert("Please enter your name.");
       return;
     }
+     if (
+    session &&
+    typeof session.max_participants === "number" &&
+    session.max_participants > 0 &&
+    count >= session.max_participants
+  ) {
+    alert("Sorry, this session is already full!");
+    return;
+  }
     try {
       const res = await joinSession(sessionId, name.trim());
       setAttendanceCode(res.attendance_code); // store for copy button

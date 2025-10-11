@@ -5,13 +5,14 @@ import { generateCode } from "../utils";
 
 const router = express.Router();
 
-// join route supports private_code lookup
+
 router.post("/:sessionId/join", async (req, res) => {
   try {
     const { attendee_name, attendee_email, attendee_phone } = req.body;
     let { sessionId } = req.params;
 
-    // if sessionId is not a number, look up by private_code
+    // ✅ Capacity check before allowing join
+    let resolvedId = sessionId;
     if (isNaN(Number(sessionId))) {
       const lookup = await query(
         `SELECT id FROM sessions WHERE private_code=$1`,
@@ -20,17 +21,39 @@ router.post("/:sessionId/join", async (req, res) => {
       if (lookup.rowCount === 0) {
         return res.status(404).json({ error: "Session not found" });
       }
-      sessionId = lookup.rows[0].id;
+      resolvedId = lookup.rows[0].id;
     }
 
-    const attendance_code = generateCode(12);
+    const countRes = await query(
+      `SELECT COUNT(*)::int AS count FROM attendance WHERE session_id=$1`,
+      [resolvedId]
+    );
+    const currentCount = countRes.rows[0].count;
 
+    const sessionRes = await query(
+      `SELECT max_participants FROM sessions WHERE id=$1`,
+      [resolvedId]
+    );
+    const maxParticipants = sessionRes.rows[0]?.max_participants;
+
+    if (
+      maxParticipants &&
+      typeof maxParticipants === "number" &&
+      currentCount >= maxParticipants
+    ) {
+      return res
+        .status(400)
+        .json({ error: "Session is full. Cannot join this session." });
+    }
+
+    // Continue as before
+    const attendance_code = generateCode(12);
     const r = await query(
       `INSERT INTO attendance (session_id, attendee_name, attendee_email, attendee_phone, attendance_code)
        VALUES ($1,$2,$3,$4,$5)
        RETURNING id, session_id, attendee_name, attendance_code`,
       [
-        sessionId,
+        resolvedId,
         attendee_name || null,
         attendee_email || null,
         attendee_phone || null,
