@@ -7,10 +7,17 @@ export type Session = {
   title: string;
   description?: string | null;
   start_time: string;
-  latitude?: number;
-  longitude?: number;
   max_participants?: number | null;
+  type: "public" | "private";
+  management_code?: string;
+  private_code?: string | null;
+
+  // ✅ Added for map/location support
+  location?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
 };
+
 /*This defines the shape of data using TypeScript.
  It's like a blueprint that says "every Session object will have these properties.
  " This helps with type safety when working with the data in components.*/
