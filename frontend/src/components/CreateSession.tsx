@@ -14,17 +14,32 @@ const SafeTileLayer: React.FC<SafeTileLayerProps> = (props) => <TileLayer {...pr
 function LocationSelector({
   onSelect,
   position,
+  onAddress,
 }: {
   onSelect: (lat: number, lng: number) => void;
+  onAddress: (name: string) => void;
   position: [number, number] | null;
 }) {
   useMapEvents({
-    click(e) {
-      onSelect(e.latlng.lat, e.latlng.lng);
+    async click(e) {
+      const { lat, lng } = e.latlng;
+      onSelect(lat, lng);
+
+      // 🗺️ Fetch human-readable address (reverse geocoding)
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`
+        );
+        const data = await res.json();
+        if (data.display_name) onAddress(data.display_name);
+      } catch (err) {
+        console.warn("Reverse geocoding failed:", err);
+      }
     },
   });
   return position ? <Marker position={position as LatLngExpression} /> : null;
 }
+
 
 // AI-GENERATED (helper): build view/management links for public or private sessions
 type CreatedSession = {
@@ -214,19 +229,26 @@ try {
     />
 
     <LocationSelector
-      position={
-        form.latitude && form.longitude
-          ? [Number(form.latitude), Number(form.longitude)]
-          : null
-      }
-      onSelect={(lat, lng) => {
-        setForm((prev) => ({
-          ...prev,
-          latitude: lat.toString(),
-          longitude: lng.toString(),
-        }));
-      }}
-    />
+  position={
+    form.latitude && form.longitude
+      ? [Number(form.latitude), Number(form.longitude)]
+      : null
+  }
+  onSelect={(lat, lng) => {
+    setForm((prev) => ({
+      ...prev,
+      latitude: lat.toString(),
+      longitude: lng.toString(),
+    }));
+  }}
+  onAddress={(name) => {
+    setForm((prev) => ({
+      ...prev,
+      location: name,
+    }));
+  }}
+/>
+
   </MapContainer>
 </div>
 
