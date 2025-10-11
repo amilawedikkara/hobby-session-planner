@@ -1,6 +1,30 @@
 import React, { useState } from "react";
 import { createSession } from "../api";
+import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
+import type { LatLngExpression } from "leaflet";
+import "leaflet/dist/leaflet.css";
 
+// Safe TileLayer wrapper (React 19 fix)
+type SafeTileLayerProps = React.ComponentProps<typeof TileLayer> & {
+  attribution?: string;
+};
+const SafeTileLayer: React.FC<SafeTileLayerProps> = (props) => <TileLayer {...props} />;
+
+// Small helper: clicking the map sets lat/lng
+function LocationSelector({
+  onSelect,
+  position,
+}: {
+  onSelect: (lat: number, lng: number) => void;
+  position: [number, number] | null;
+}) {
+  useMapEvents({
+    click(e) {
+      onSelect(e.latlng.lat, e.latlng.lng);
+    },
+  });
+  return position ? <Marker position={position as LatLngExpression} /> : null;
+}
 
 // AI-GENERATED (helper): build view/management links for public or private sessions
 type CreatedSession = {
@@ -176,6 +200,36 @@ try {
     />
   </div>
 </div>
+{/* 🗺️ Click the map to set coordinates */}
+<div style={{ marginTop: "1rem" }}>
+  <p className="text-muted small">Click on the map to set location</p>
+  <MapContainer
+    center={[60.1699, 24.9384] as LatLngExpression} // Helsinki default
+    zoom={12}
+    style={{ height: "250px", width: "100%", borderRadius: "8px" }}
+  >
+    <SafeTileLayer
+      url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    />
+
+    <LocationSelector
+      position={
+        form.latitude && form.longitude
+          ? [Number(form.latitude), Number(form.longitude)]
+          : null
+      }
+      onSelect={(lat, lng) => {
+        setForm((prev) => ({
+          ...prev,
+          latitude: lat.toString(),
+          longitude: lng.toString(),
+        }));
+      }}
+    />
+  </MapContainer>
+</div>
+
 
           <div className="col">
             <input
