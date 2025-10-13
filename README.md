@@ -43,7 +43,7 @@ Built with **React (TypeScript)** frontend and **Node.js + Express (TypeScript)*
 ---
 
 ## 🧱 Project Structure
-
+```
 hobby-session-planner/
 │
 ├── backend/
@@ -70,7 +70,7 @@ hobby-session-planner/
 │ └── package.json
 │
 └── README.md
-
+```
 ---
 
 ## ⚙️ Local Development Setup
