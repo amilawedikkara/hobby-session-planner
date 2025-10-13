@@ -16,29 +16,31 @@ Built with **React (TypeScript)** frontend and **Node.js + Express (TypeScript)*
 ## 🧩 Features
 
 ### Core Functionality
+
 ✅ Create, view, and list sessions  
 ✅ Public and private session types  
 ✅ Attendance registration with unique personal codes  
 ✅ Management code for editing/deleting sessions  
 ✅ Real-time participant counts  
-✅ Database-powered persistence (PostgreSQL)  
+✅ Database-powered persistence (PostgreSQL)
 
 ### Extended Features
+
 ⭐ **Map Integration:** Display session locations using Leaflet + OpenStreetMap  
 ⭐ **Full Deployment:** Both backend and frontend deployed on Render  
-⭐ **Responsive Design:** Works on both desktop and mobile screens  
+⭐ **Responsive Design:** Works on both desktop and mobile screens
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology |
-|-------|-------------|
-| Frontend | React (TypeScript), React Router, Bootstrap |
-| Backend | Node.js, Express, TypeScript |
-| Database | PostgreSQL |
+| Layer      | Technology                                       |
+| ---------- | ------------------------------------------------ |
+| Frontend   | React (TypeScript), React Router, Bootstrap      |
+| Backend    | Node.js, Express, TypeScript                     |
+| Database   | PostgreSQL                                       |
 | Deployment | Render (3 services: frontend, backend, database) |
-| Maps | Leaflet + OpenStreetMap |
+| Maps       | Leaflet + OpenStreetMap                          |
 
 ---
 
@@ -79,6 +81,7 @@ hobby-session-planner/
 > The local setup steps below are included for demonstration and verification purposes only.
 
 ### 1️⃣ Clone the repository
+
 git clone https://github.com/amilawedikkara/hobby-session-planner.git
 cd hobby-session-planner
 
@@ -127,10 +130,10 @@ Each session location appears on an interactive Leaflet map.
 🌍 Deployment Overview
 This project runs as three Render services:
 
-Service	Type	Region	URL
-hobby-session-planner	Static Frontend	Global	https://hobby-session-planner.onrender.com
-hobby-session-backend	Node Backend	Oregon	https://hobby-session-backend.onrender.com
-hobby-session-db	PostgreSQL 17	Oregon	Internal network only
+Service Type Region URL
+hobby-session-planner Static Frontend Global https://hobby-session-planner.onrender.com
+hobby-session-backend Node Backend Oregon https://hobby-session-backend.onrender.com
+hobby-session-db PostgreSQL 17 Oregon Internal network only
 
 🧪 Testing (Locally)
 Ensure PostgreSQL is running and accessible.
